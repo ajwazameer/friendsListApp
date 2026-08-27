@@ -1,0 +1,26 @@
+{
+  "name": "friendslistapp",
+  "version": "1.0.0",
+  "description": "A friendslist app server using express, jwt and session based authentication",
+  "homepage": "https://github.com/ajwazameer/friendsListApp#readme",
+  "bugs": {
+    "url": "https://github.com/ajwazameer/friendsListApp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajwazameer/friendsListApp.git"
+  },
+  "author": "Ajwa Zameer",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start":"nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "jsonwebtoken": "^9.0.3",
+    "nodemon": "^3.1.14"
+  }
+}
