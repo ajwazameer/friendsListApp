@@ -1,11 +1,11 @@
 const express = require("express");
 const jwt = require("jsonwebtoken");
 const session = require("express-session");
-const routes = require("./router/friends.js");
+const router = require("./router/friends.js");
 const app = express();
 const PORT = 5000;
 app.use(express.json());
-app.use("/friends", router);
+
 app.use(
   session({ secret: "fingerprint", resave: true, saveUninitialized: true }),
 );
@@ -37,12 +37,14 @@ app.use("/friends", function auth(req, res, next) {
     return res.status(403).json({ message: "User not logged in" });
   }
 });
+app.use("/friends", router);
 app.post("/login", (req, res) => {
+  console.log(users);
   const user = req.body.user;
   if (user.username || user.password) {
-    if (!authenticatedUser(user.username, user.password)) {
+    if (authenticatedUser(user.username, user.password)) {
       const accessToken = jwt.sign({ user: user.username }, "access", {
-        expiresIn: 60 * 60,
+        expiresIn: 60,
       });
       req.session.authorization = {
         accessToken,
@@ -59,7 +61,7 @@ app.post("/register", (req, res) => {
   const user = req.body.user;
   if (user.username || user.password) {
     if (!doesExist(user.username)) {
-      users.push({ username: username, password: password });
+      users.push({ username: user.username, password: user.password });
       return res
         .status(200)
         .json({ message: "User successfully registered. Now you can login" });
